@@ -1,58 +1,115 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🎓 Sistem Informasi Akademik (`sisfo-akademik`)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web **Sistem Informasi Akademik** sederhana berbasis **Laravel** dan **MySQL** untuk membantu pengelolaan data akademik sekolah.
 
-## About Laravel
+> **Status:** Proyek Mandiri (pembelajaran & portofolio *Web Development*)  
+> **Pengembang:** Djovan Trevano Milan — Siswa Kelas XI RPL, SMK Negeri 2 Jakarta
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📌 Tentang Proyek
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Proyek ini dibuat secara mandiri sebagai sarana belajar membangun aplikasi web menggunakan framework **Laravel**, mulai dari pengelolaan database relasional, autentikasi pengguna, hingga operasi CRUD (*Create, Read, Update, Delete*).
 
-## Learning Laravel
+## ✨ Fitur Utama
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Autentikasi Admin:** Halaman login untuk membatasi akses ke menu pengelolaan data.
+- **Manajemen Data Siswa:** Tambah, lihat, ubah, dan hapus data siswa.
+- **Manajemen Data Guru:** Pengelolaan informasi data guru.
+- **Manajemen Data Kelas:** Pengaturan daftar kelas yang tersedia.
+- **Manajemen Nilai:** Pencatatan dan pembaruan nilai akademik siswa.
+- **Tampilan Responsif:** Dirancang agar tetap nyaman diakses melalui layar desktop maupun perangkat seluler.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🛠️ Teknologi yang Digunakan
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- **Framework & Bahasa:** Laravel & PHP *(versi mengikuti kebutuhan di `composer.json`)*
+- **Database:** MySQL / MariaDB
+- **Frontend & Asset Bundler:** HTML, CSS, JavaScript, dan Vite (`package.json`)
+- **Manajemen Dependensi:** Composer & NPM
 
-## Agentic Development
+## 📂 Struktur Folder Utama
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+sisfo-akademik/
+├── app/          # Logika aplikasi (model, controller, dll.)
+├── config/       # File konfigurasi Laravel
+├── database/     # Struktur database (migrasi, factory, seeder)
+├── public/       # File publik yang diakses langsung oleh browser
+├── resources/    # Template tampilan, CSS, dan JavaScript
+├── routes/       # Definisi rute / alamat URL aplikasi
+├── tests/        # Pengujian aplikasi
+├── .env.example  # Contoh konfigurasi environment lokal
+├── composer.json # Daftar dependensi PHP / Laravel
+└── package.json  # Daftar dependensi frontend / Vite
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## ⚙️ Cara Menjalankan di Lokal
 
-## Contributing
+### Prasyarat
+- PHP & Composer (sesuai kebutuhan di `composer.json`)
+- Node.js & NPM
+- MySQL / MariaDB (misalnya lewat Laragon atau XAMPP)
+- Git
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Langkah Instalasi
 
-## Code of Conduct
+1. **Clone repository ini**
+   ```bash
+   git clone [https://github.com/djovantrevanomilan3-dev/sisfo-akademik.git](https://github.com/djovantrevanomilan3-dev/sisfo-akademik.git)
+   cd sisfo-akademik
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2. **Install dependensi PHP dan frontend**
+   ```bash
+   composer install
+   npm install
+   ```
 
-## Security Vulnerabilities
+3. **Salin file konfigurasi environment**
+   ```bash
+   cp .env.example .env
+   ```
+   *(Pengguna Windows CMD dapat menggunakan perintah `copy .env.example .env`)*
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+4. **Generate application key**
+   ```bash
+   php artisan key:generate
+   ```
 
-## License
+5. **Atur koneksi database**  
+   Buat database baru di MySQL (contoh: `sisfo_akademik`), lalu sesuaikan bagian database di file `.env`:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=sisfo_akademik
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6. **Jalankan migrasi database**
+   ```bash
+   php artisan migrate
+   ```
+
+7. **Build aset frontend**
+   ```bash
+   npm run build
+   ```
+   *(Saat proses pengembangan, bisa juga menggunakan `npm run dev` di terminal terpisah.)*
+
+8. **Jalankan server lokal Laravel**
+   ```bash
+   php artisan serve
+   ```
+   Buka browser dan akses alamat **`http://127.0.0.1:8000`**.
+
+## 🚦 Catatan Pengembangan
+
+Proyek ini dibuat secara **mandiri** dalam rangka memperdalam pemahaman dasar Laravel, routing, migrasi database, serta alur CRUD. Masukan dan saran sangat terbuka untuk pengembangan lebih lanjut.
+
+## 👨‍💻 Pengembang
+
+**Djovan Trevano Milan**  
+Siswa Kelas XI — Jurusan Rekayasa Perangkat Lunak (RPL), SMK Negeri 2 Jakarta  
+GitHub: [github.com/djovantrevanomilan3-dev](https://github.com/djovantrevanomilan3-dev)
